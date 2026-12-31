@@ -1466,7 +1466,7 @@ Object.assign(W2,{
 const css=document.createElement("style");css.textContent=".nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.3rem;padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom,0px));background:var(--card,Canvas);border-top:1px solid var(--line,#999)}.nav button{margin:0;flex:1;font-size:.8rem;padding:.5rem .2rem}.pad{height:5rem}.bar{width:100%}.q{font-size:1.25rem;font-weight:700}";document.head.append(css);
 function one(name,items,done,exit){const g=items[0]&&items[0].go,pk=g&&(g[0]=="typed"||g[0]=="u10")&&items.every(x=>x.go+""==g+"")?g:null;let{i,ok}=takeRS();const step=()=>{if(i>=items.length){if(pk)drop(...pk);return done(ok,items.length)}if(pk&&i>0)keep(pk[0],pk[1],i,ok);const it=items[i];title(name);
 const p=document.createElement("progress");p.className="bar";p.max=items.length;p.value=i;p.setAttribute("aria-label","Câu "+(i+1)+"/"+items.length);app.prepend(p);
-at(it.l||name,it.go,it.g);qz(it.q,it.opts);if(it.g)para(it.g);para(it.q).className="q";let fb,inp,c;
+at(it.l||name,it.go,it.g);qz(it.q,it.opts);QZ.a=it.a;if(it.ctx){QZ.g=it.ctx;btn(app,"🔊 Nghe đoạn liên quan",()=>say(it.ctx,.8));btn(app,"📖 Xem đoạn văn",e=>{e.target.disabled=true;const d=document.createElement("p");d.textContent=it.ctx;e.target.after(d)})}if(it.g)para(it.g);para(it.q).className="q";let fb,inp,c;
 const finish=good=>{mk(good);app.querySelectorAll("button.opt,input").forEach(x=>x.disabled=true);if(good)ok++;it.after&&it.after(good);mark();save();
 fb.textContent=(good?"✅ Đúng. ":"❌ Đáp án: "+it.show+". ")+(it.e||"").replace(/<[^>]+>/g,"");btn(app,i+1<items.length?"Câu tiếp":"Xem kết quả",()=>{i++;step()},"main").focus()};
 if(it.opts)mixed(it.opts).forEach(x=>btn(app,x,()=>finish(x==it.opts[0]),"opt"));
@@ -1697,11 +1697,11 @@ function s4head(k){QZ=null;title(S4STEPS[k]);btn(app,"← Các bước",four);ke
 function s4end(k){(who.s4||(who.s4={}))[k]=1;mark();drop("s4",k);save()}
 function s4next(k){btn(app,k<6?"Xong, sang bước tiếp":"Hoàn thành bài",()=>{s4end(k);k<6?s4(k+1):four()},"main")}
 // chạy lần lượt các câu chọn đáp án hoặc gõ đáp án
-function s4quiz(k,items,then,hear){const run=n=>{if(n>=items.length)return then();const x=items[n];s4head(k);para("Câu "+(n+1)+"/"+items.length);at(S4N+" · "+S4STEPS[k].slice(S4STEPS[k].indexOf(".")+2),["s4",k],x.audio||hear);
+function s4quiz(k,items,then,hear){const run=n=>{if(n>=items.length)return then();const x=items[n];s4head(k);para("Câu "+(n+1)+"/"+items.length);at(S4N+" · "+S4STEPS[k].slice(S4STEPS[k].indexOf(".")+2),["s4",k],x.audio||x.text||(hear?S4.listening.lines.join(" "):undefined));
 if(x.audio||hear){const f=r=>x.audio?say(x.audio,r):s4play(r);btn(app,"🔊 Nghe",()=>f(.85));btn(app,"🐢 Nghe chậm",()=>f(.6))}
 if(x.text)para(x.text).style.textAlign="left";
 const next=()=>btn(app,"Câu tiếp",()=>run(n+1),"main");
-if(x.o){ask(x.q,x.o,()=>{if(x.e)para(x.e);next()})}else{qz(x.q);para(x.q);const i=document.createElement("input");i.setAttribute("aria-label","Câu trả lời");i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;app.append(i);let warned=false,over=false;const f=para("");f.setAttribute("role","status");
+if(x.o){ask(x.q,x.o,()=>{if(x.e)para(x.e);next()})}else{qz(x.q);QZ.a=x.a;para(x.q);const i=document.createElement("input");i.setAttribute("aria-label","Câu trả lời");i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;app.append(i);let warned=false,over=false;const f=para("");f.setAttribute("role","status");
 const go=()=>{if(over||!i.value.trim())return;const r=grade(x.a,i.value);if(r==null&&!warned){warned=true;f.textContent=HINT;return}over=true;i.disabled=true;mk(r===true);f.textContent=(r?"✅ Đúng. ":"❌ Đáp án: "+x.a[0]);next()};i.onkeydown=e=>{if(e.key=="Enter")go()};btn(app,"Kiểm tra",go)}};run(0)}
 let playing=0;
 function s4play(r){hush();const id=++playing,lines=S4.listening.lines;let n=0;const nextLine=()=>{if(id!=playing||n>=lines.length)return;const u=say(lines[n++],r);if(u)u.onend=nextLine};nextLine()}
@@ -1734,9 +1734,21 @@ const fresh=t.items.filter(x=>!inNb(x[0])).slice(0,5);
 if(fresh.length)btn(app,"⭐ Lưu "+fresh.length+" cụm mới vào sổ từ",()=>{fresh.forEach(([w,m,e])=>addWord(w,m,e));colTopic(k)},"main");else para("✅ Đã lưu cả chủ đề vào sổ từ.");
 btn(app,"✏️ Luyện điền 10 cụm",()=>colQuiz(k),"main");
 t.items.forEach(([w,m,e])=>{const d=document.createElement("div");d.className="note";d.style.marginTop=".6rem";const h=document.createElement("strong");h.textContent=(inNb(w)?"⭐ ":"")+w;const a=document.createElement("div");a.textContent=m;const b=document.createElement("div");b.textContent=e;b.style.fontStyle="italic";d.append(h,a,b);btn(d,"🔊 Nghe",()=>say(w+". "+e,.85));app.append(d)});nav()}
-function colQuiz(k){const t=COL[k];one("Điền từ: "+t.t,mixed(t.items).slice(0,10).map(([w,m,e,alts,rest])=>({l:"Collocations: "+t.t,go:["col",k],q:"___ "+rest+" ("+m+")",show:alts.join(" / "),e,test:v=>grade(alts,v)})),(ok,n)=>{mark();save();title("Điểm: "+ok+"/"+n);btn(app,"Luyện tiếp",()=>colQuiz(k),"main");btn(app,"Về chủ đề",()=>colTopic(k))},()=>colTopic(k))}
+function colQuiz(k){const t=COL[k];one("Điền từ: "+t.t,mixed(t.items).slice(0,10).map(([w,m,e,alts,rest])=>({l:"Collocations: "+t.t,go:["col",k],q:"___ "+rest+" ("+m+")",show:alts.join(" / "),e,a:alts,test:v=>grade(alts,v)})),(ok,n)=>{mark();save();title("Điểm: "+ok+"/"+n);btn(app,"Luyện tiếp",()=>colQuiz(k),"main");btn(app,"Về chủ đề",()=>colTopic(k))},()=>colTopic(k))}
 GO.col=async k=>{if(await colLoad())colTopic(k);else cols()};
 const main4=main_;main_=()=>{main4();if(who.m!="kid")app.querySelector(".pad").before(btn(app,"🔗 Kho collocations B1 (200 cụm)",cols,"main"))};
+
+// ===== Câu làm sai: ôn lại sau 1, 3, 7, 14 ngày =====
+// Từ vựng, sổ từ, "Tự học" và bài gõ đã có danh sách ôn riêng.
+const SRS_SKIP=/^(Từ vựng:|Tự học:|Sổ từ|Luyện gõ|Unit 10:|Chữ cái)/,SRS_GAP=[1,3,7,14],dayStart=n=>new Date().setHours(0,0,0,0)+n*864e5;
+function srsNote(x,good){if(!x.l||SRS_SKIP.test(x.l))return;const all=who.srs||(who.srs={}),key=x.l+"¦"+x.q,c=all[key];
+if(good){if(!c||c.d>Date.now())return;if(++c.b>=SRS_GAP.length)delete all[key];else c.d=dayStart(SRS_GAP[c.b])}
+else{const o=x.o&&x.o.length>1?[...x.o]:null;if(!o&&!x.a)return;all[key]={l:x.l,q:x.q,o,a:o?null:x.a,g:typeof x.g=="string"?x.g.replaceAll("|"," "):"",go:x.go||null,b:0,d:dayStart(1)};
+const ks=Object.keys(all);if(ks.length>200)delete all[ks[0]]}save()}
+const srsDue=()=>Object.values((who&&who.srs)||{}).filter(c=>c.d<=Date.now());
+const mk1=mk;mk=good=>{const x=QZ,first=x&&!x.done;mk1(good);if(first&&who)srsNote(x,good)};
+const due0=dueItems;dueItems=()=>[...mixed(srsDue()).slice(0,5).map(c=>({l:c.l,go:c.go,q:c.q,ctx:c.g,...(c.o?{opts:c.o,show:c.o[0]}:{a:c.a,show:c.a[0],test:v=>grade(c.a,v)})})),...due0()];
+const over0=overview;overview=()=>{over0();const n=Object.keys(who.srs||{}).length,d=document.createElement("div");d.className="note";d.style.marginTop="1rem";d.textContent="🔁 Câu sai đang theo dõi: "+n+" ("+srsDue().length+" câu đến hạn ôn). Đúng đủ 4 lần cách nhau thì câu được gỡ.";app.querySelector(".pad").before(d)};
 
 home();
 </script></body></html>
