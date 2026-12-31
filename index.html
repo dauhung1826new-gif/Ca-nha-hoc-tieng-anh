@@ -1906,5 +1906,21 @@ function rd(k){const [pic,lines,q,o]=RD[k];scr();btn(app,"← Danh sách",storie
 const eh2=easyHome;easyHome=()=>{eh2();const b=btn(app,"💬 Nghe nói và đọc",stories2,"main");app.querySelector(".tg").before(b)};
 const fm2=main_;main_=()=>{fm2();if(!isEasy()){const b=btn(app,"💬 Nghe nói và đọc (dễ)",stories2);const p=app.querySelector(".pad");p?p.before(b):app.append(b)}};
 
+// ===== Hình to: phủ kín ô chọn =====
+const bs=document.createElement("style");bs.textContent=`
+#app.ez .tg{gap:.6rem}
+#app.ez .tg button{padding:.4rem!important;min-height:10.5rem!important;justify-content:center}
+#app.ez .tg b{display:flex;align-items:center;justify-content:center;width:100%;font-size:clamp(4.5rem,26vw,8rem);line-height:1.1}
+#app.ez .tg b svg{width:100%!important;height:auto!important;aspect-ratio:1;max-width:13rem}
+#app.ez .tg b img{width:100%!important;max-width:13rem!important}
+#app.ez .tg button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .3rem)}
+#app.ez .pic{font-size:clamp(6rem,36vw,10rem);line-height:1.2;padding:.4rem}
+#app.ez .pic svg{width:min(100%,17rem)!important;height:auto!important;aspect-ratio:1}`;document.head.append(bs);
+// cắt viền trống của hình vẽ để nội dung to nhất có thể
+const fit=()=>app.querySelectorAll(".pic svg,.tg svg").forEach(s=>{if(s.dataset.fit)return;const b=s.getBBox();if(!b.width)return;const m=Math.max(b.width,b.height)+8;s.setAttribute("viewBox",[b.x+b.width/2-m/2,b.y+b.height/2-m/2,m,m].join(" "));s.dataset.fit=1});
+new MutationObserver(fit).observe(app,{childList:true,subtree:true});
+// gia đình: một người thật to, cây nhỏ bên dưới chỉ vị trí
+["Grandfather","Grandmother","Father","Mother","Baby"].forEach((w,i)=>{const at=[[30,86],[90,86],[45,101],[75,101],[60,115]];DRAW[w]=svg('<text x="60" y="66" font-size="68" text-anchor="middle">'+["👴","👵","👨","👩","👶"][i]+'</text><path d="M30 86H90M60 86V101M45 101H75M60 101V115" stroke="#94a3b8" stroke-width="3" fill="none"/>'+at.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(j==i?8:4)+'" fill="'+(j==i?"#e8453c":"#cbd5e1")+'"/>').join(""))});
+
 home();
 </script></body></html>
