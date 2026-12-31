@@ -1675,5 +1675,52 @@ const quick=btn(app,"⚡ Học nhanh 5–10 phút"+(due?" · ôn "+due+" câu":"
 if(who.pos){try{const b=btn(app,"⏯ Làm tiếp: "+posName(who.pos),resume,"main");quick.before(b)}catch(e){delete who.pos}}
 const o=btn(app,"📊 Tổng quan",overview);app.querySelector(".pad").before(o)};
 
+// ===== Bài 4 kỹ năng (học liệu nằm trong content/*.json) =====
+const S4N="Bài 4 kỹ năng: Sinh hoạt hằng ngày",S4STEPS=["👂 1. Nghe","🧱 2. Từ và cụm từ","👄 3. Phát âm","🗣️ 4. Nói","📖 5. Đọc","✍️ 6. Viết","🔁 7. Ôn lại"];
+let S4=null,recorder=null;
+const stopRec=()=>{if(recorder&&recorder.state!="inactive")recorder.stop()};
+new MutationObserver(()=>{if(recorder&&!recorder.box.isConnected)stopRec()}).observe(app,{childList:true});
+// Ghi âm rồi nghe so với mẫu. Bản ghi chỉ nằm trên máy, rời màn hình là mất.
+function voiceBox(sample,label){const box=document.createElement("div");box.className="note";box.style.marginTop=".8rem";app.append(box);
+if(label){const p=document.createElement("div");p.style.fontWeight="700";p.textContent=label;box.append(p)}
+if(sample){btn(box,"🔊 Mẫu",()=>say(sample,.85));btn(box,"🐢 Mẫu chậm",()=>say(sample,.55))}
+const out=document.createElement("div"),b=btn(box,"🎙 Ghi âm giọng mình",async()=>{if(recorder&&recorder.state!="inactive"){const mine=recorder.box==box;stopRec();if(mine)return}hush();
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true});if(!box.isConnected){st.getTracks().forEach(t=>t.stop());return}
+const r=recorder=new MediaRecorder(st),parts=[];r.box=box;r.ondataavailable=e=>parts.push(e.data);
+r.onstop=()=>{st.getTracks().forEach(t=>t.stop());b.textContent="🎙 Ghi âm lại";const a=document.createElement("audio");a.controls=true;a.style.width="100%";a.src=URL.createObjectURL(new Blob(parts,{type:r.mimeType}));out.innerHTML="";out.append("Giọng của bạn, hãy so với mẫu:",a)};
+r.start();b.textContent="⏹ Dừng ghi";setTimeout(()=>{if(r.state!="inactive")r.stop()},30000)}catch(e){out.textContent="Không mở được micro. Hãy cho phép web dùng micro rồi thử lại; vẫn có thể nói to mà không ghi."}});
+box.append(out);return box}
+async function four(){ROAD=null;QZ=null;if(!S4){title(S4N);para("Đang tải bài…");try{const r=await fetch("content/B1/unit-01.json");if(!r.ok)throw 0;S4=await r.json()}catch(e){title(S4N);para("Chưa tải được bài. Hãy mở lại khi có mạng.");btn(app,"← Quay lại",menu);return}}
+const done=(who.s4||(who.s4={}));title(S4N);btn(app,"← Quay lại",menu);para("Đi lần lượt từ 1 đến 7, mỗi lần học 1–2 bước cũng được.");
+S4STEPS.forEach((n,k)=>btn(app,(done[k]?"✅ ":"")+n,()=>s4(k),done[k]?"":"main"));nav()}
+function s4head(k){QZ=null;title(S4STEPS[k]);btn(app,"← Các bước",four);keep("s4",k,0)}
+function s4end(k){(who.s4||(who.s4={}))[k]=1;mark();drop("s4",k);save()}
+function s4next(k){btn(app,k<6?"Xong, sang bước tiếp":"Hoàn thành bài",()=>{s4end(k);k<6?s4(k+1):four()},"main")}
+// chạy lần lượt các câu chọn đáp án hoặc gõ đáp án
+function s4quiz(k,items,then,hear){const run=n=>{if(n>=items.length)return then();const x=items[n];s4head(k);para("Câu "+(n+1)+"/"+items.length);at(S4N+" · "+S4STEPS[k].slice(S4STEPS[k].indexOf(".")+2),["s4",k],x.audio||hear);
+if(x.audio||hear){const f=r=>x.audio?say(x.audio,r):s4play(r);btn(app,"🔊 Nghe",()=>f(.85));btn(app,"🐢 Nghe chậm",()=>f(.6))}
+if(x.text)para(x.text).style.textAlign="left";
+const next=()=>btn(app,"Câu tiếp",()=>run(n+1),"main");
+if(x.o){ask(x.q,x.o,()=>{if(x.e)para(x.e);next()})}else{qz(x.q);para(x.q);const i=document.createElement("input");i.setAttribute("aria-label","Câu trả lời");i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;app.append(i);let warned=false,over=false;const f=para("");f.setAttribute("role","status");
+const go=()=>{if(over||!i.value.trim())return;const r=grade(x.a,i.value);if(r==null&&!warned){warned=true;f.textContent=HINT;return}over=true;i.disabled=true;mk(r===true);f.textContent=(r?"✅ Đúng. ":"❌ Đáp án: "+x.a[0]);next()};i.onkeydown=e=>{if(e.key=="Enter")go()};btn(app,"Kiểm tra",go)}};run(0)}
+let playing=0;
+function s4play(r){hush();const id=++playing,lines=S4.listening.lines;let n=0;const nextLine=()=>{if(id!=playing||n>=lines.length)return;const u=say(lines[n++],r);if(u)u.onend=nextLine};nextLine()}
+function s4(k){const d=S4;if(!d)return four();hush();playing++;
+if(k==0){const L_=d.listening;s4quiz(0,[...L_.questions,...L_.dictation.map((t,n)=>({q:"Nghe và chép lại câu "+(n+1),a:[t],audio:t}))].map(x=>x),()=>{s4head(0);para("Bây giờ xem lời thoại, bấm từng câu để nghe lại.");L_.lines.forEach((t,n)=>btn(app,L_.speakers[n%2]+": "+t,()=>say(t,.8)));s4next(0)},true)}
+else if(k==1){s4head(1);para("Bấm để nghe, đọc to cả cụm, rồi nghĩ một câu về mình.");d.phrases.forEach(([w,m,ipa,ex])=>voiceBox(w+". "+ex,w+" "+ipa+" · "+m+" — "+ex));btn(app,"⭐ Lưu 8 cụm vào sổ từ để ôn",e=>{d.phrases.forEach(([w,m,,ex])=>addWord(w,m,ex));e.target.textContent="✅ Đã lưu vào sổ từ";e.target.disabled=true});s4next(1)}
+else if(k==2){s4head(2);d.sounds.forEach(x=>{const h=document.createElement("h2");h.textContent=x.name;app.append(h);para(x.how).style.textAlign="left";x.say.forEach(w=>voiceBox(w,w))});
+btn(app,"👂 Luyện tai: phân biệt âm gần giống",()=>s4quiz(2,mixed(d.pairs).map(p=>{const w=mixed(p)[0];return{q:"Bạn nghe thấy từ nào?",o:[w,p.find(y=>y!=w)],audio:w}}),()=>{s4end(2);s4(3)}),"main");s4next(2)}
+else if(k==3){s4head(3);para("A. Nhại theo: nghe mẫu, nói ngay theo đúng nhịp, ghi âm và so.");d.shadow.forEach(t=>voiceBox(t,t));
+para("B. Bật ra: nhìn tiếng Việt, nói tiếng Anh trong 5 giây, rồi mới xem đáp án.");d.prompts.forEach(([vi,en])=>{const box=voiceBox("",vi);btn(box,"Xem câu mẫu",e=>{e.target.disabled=true;const p=document.createElement("p");p.textContent=en;box.append(p);btn(box,"🔊 Nghe câu mẫu",()=>say(en,.85))})});
+para("C. Nói về mình: trả lời mỗi câu bằng 2–3 câu, nói liền, sai cũng nói tiếp.");d.talk.forEach(t=>voiceBox(t,t));s4next(3)}
+else if(k==4)s4quiz(4,d.reading.questions.map(x=>({...x,text:d.reading.text})),()=>{s4end(4);s4(5)});
+else if(k==5){s4head(5);para(d.writing.task);const t=document.createElement("textarea");t.rows=6;t.style.cssText="width:100%;font:inherit;box-sizing:border-box";t.setAttribute("aria-label","Bài viết");t.value=who.s4text||"";t.oninput=()=>{who.s4text=t.value;save()};app.append(t);
+btn(app,"Xem bài mẫu",e=>{e.target.disabled=true;para(d.writing.sample);para("Tự kiểm tra: he, she, it có thêm s? Việc đang làm đã dùng am/is/are + V-ing? Đủ 2 cụm từ trong bài?");voiceBox(t.value||d.writing.sample,"Đọc to bài của bạn")});s4next(5)}
+else s4quiz(6,d.review.map(([q_,a])=>({q:q_,a:a.split("|")})),()=>{s4end(6);four()})}
+GO.s4=k=>S4?s4(k):four().then(()=>s4(k));
+const posName0=posName;posName=p=>p.k=="s4"?"Sinh hoạt hằng ngày · "+S4STEPS[p.a].slice(S4STEPS[p.a].indexOf(".")+2):posName0(p);
+const resume0=resume;resume=()=>{const p=who.pos;if(p&&p.k=="s4"){ROAD=null;GO.s4(p.a)}else resume0()};
+const main3=main_;main_=()=>{playing++;main3();if(who.m!="kid")app.querySelector(".pad").before(btn(app,"🎧 Bài thử 4 kỹ năng: Sinh hoạt hằng ngày",four,"main"))};
+
 home();
 </script></body></html>

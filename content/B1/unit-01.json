@@ -1,0 +1,265 @@
+{
+ "id": "B1-U01",
+ "title": "Sinh hoạt hằng ngày",
+ "titleEn": "Daily routines",
+ "listening": {
+  "lines": [
+   "Hi Minh. You look tired. What time did you get up today?",
+   "At half past five. I have a long commute, so I leave home early.",
+   "How do you get to work?",
+   "I usually take the bus. It takes about forty minutes.",
+   "What do you do on the bus?",
+   "I often listen to English podcasts, but today I am reading the news."
+  ],
+  "speakers": [
+   "Lan",
+   "Minh"
+  ],
+  "questions": [
+   {
+    "q": "Minh dậy lúc mấy giờ?",
+    "o": [
+     "5 giờ 30",
+     "6 giờ 30",
+     "5 giờ"
+    ],
+    "e": "half past five = 5 giờ 30."
+   },
+   {
+    "q": "Minh đi làm bằng gì?",
+    "o": [
+     "Xe buýt",
+     "Xe máy",
+     "Tàu hỏa"
+    ],
+    "e": "Minh nói: I usually take the bus."
+   },
+   {
+    "q": "Hôm nay trên xe Minh làm gì?",
+    "o": [
+     "Đọc tin tức",
+     "Nghe podcast",
+     "Ngủ"
+    ],
+    "e": "Thường thì nghe podcast, nhưng hôm nay đọc tin."
+   }
+  ],
+  "dictation": [
+   "I usually take the bus.",
+   "It takes about forty minutes."
+  ]
+ },
+ "phrases": [
+  [
+   "get up",
+   "thức dậy",
+   "/ˌɡet ˈʌp/",
+   "I get up at six."
+  ],
+  [
+   "have breakfast",
+   "ăn sáng",
+   "/ˌhæv ˈbrekfəst/",
+   "We have breakfast at home."
+  ],
+  [
+   "take the bus",
+   "đi xe buýt",
+   "/ˌteɪk ðə ˈbʌs/",
+   "She takes the bus to school."
+  ],
+  [
+   "leave home",
+   "ra khỏi nhà",
+   "/ˌliːv ˈhəʊm/",
+   "He leaves home early."
+  ],
+  [
+   "do the housework",
+   "làm việc nhà",
+   "/ˌduː ðə ˈhaʊswɜːk/",
+   "They do the housework together."
+  ],
+  [
+   "get home",
+   "về đến nhà",
+   "/ˌɡet ˈhəʊm/",
+   "I get home at six."
+  ],
+  [
+   "cook dinner",
+   "nấu bữa tối",
+   "/ˌkʊk ˈdɪnə/",
+   "My dad is cooking dinner."
+  ],
+  [
+   "go to bed",
+   "đi ngủ",
+   "/ˌɡəʊ tə ˈbed/",
+   "I usually go to bed at eleven."
+  ]
+ ],
+ "sounds": [
+  {
+   "name": "Âm cuối: đừng nuốt",
+   "how": "Đọc hết âm cuối rồi mới dừng. take: khép cuống lưỡi để tạo /k/. leave: răng trên chạm môi dưới, rung cổ để tạo /v/. takes, gets: thêm /s/ nhẹ.",
+   "say": [
+    "take",
+    "leave",
+    "takes",
+    "gets up"
+   ]
+  },
+  {
+   "name": "Âm /θ/ và /ð/",
+   "how": "Đặt đầu lưỡi nhẹ giữa hai hàm răng rồi đẩy hơi. /θ/ (three) không rung cổ; /ð/ (the, together) rung cổ. Đừng đọc thành /t/ hay /d/.",
+   "say": [
+    "three",
+    "the bus",
+    "together",
+    "thirty"
+   ]
+  },
+  {
+   "name": "Trọng âm",
+   "how": "Âm tiết được nhấn đọc to hơn, dài hơn và cao hơn: BREAKfast, comMUTE, toGETHer, USually.",
+   "say": [
+    "breakfast",
+    "commute",
+    "together",
+    "usually"
+   ]
+  },
+  {
+   "name": "Nối âm",
+   "how": "Phụ âm cuối nối sang nguyên âm đầu của từ sau: get up đọc liền như 'ge-tup', take a bus như 'tay-kơ bus'.",
+   "say": [
+    "get up",
+    "take a bus",
+    "have a shower",
+    "an early start"
+   ]
+  }
+ ],
+ "pairs": [
+  [
+   "live",
+   "leave"
+  ],
+  [
+   "work",
+   "walk"
+  ],
+  [
+   "three",
+   "tree"
+  ],
+  [
+   "wash",
+   "watch"
+  ],
+  [
+   "rice",
+   "rise"
+  ],
+  [
+   "sit",
+   "seat"
+  ]
+ ],
+ "shadow": [
+  "What time do you get up?",
+  "I usually get up at six o'clock.",
+  "It takes about forty minutes.",
+  "Today I am working from home."
+ ],
+ "prompts": [
+  [
+   "Tôi thường dậy lúc sáu giờ.",
+   "I usually get up at six o'clock."
+  ],
+  [
+   "Cô ấy đi xe buýt đến trường.",
+   "She takes the bus to school."
+  ],
+  [
+   "Bố tôi đang nấu bữa tối.",
+   "My dad is cooking dinner."
+  ],
+  [
+   "Bạn đi làm bằng cách nào?",
+   "How do you get to work?"
+  ],
+  [
+   "Chúng tôi cùng nhau làm việc nhà.",
+   "We do the housework together."
+  ]
+ ],
+ "talk": [
+  "What time do you get up?",
+  "How do you get to work or school?",
+  "What do you usually do in the evening?"
+ ],
+ "reading": {
+  "text": "Hoa is a nurse, so her days are not all the same. She usually works in the morning. She gets up at five, has a quick breakfast and leaves home at half past five. This week, however, she is working at night. She gets home at seven in the morning, when her children are getting ready for school. She has breakfast with them and then goes to bed. Her husband does most of the housework this week.",
+  "questions": [
+   {
+    "q": "What is different about this week?",
+    "o": [
+     "Hoa is working at night.",
+     "Hoa is on holiday.",
+     "Hoa is working from home."
+    ],
+    "e": "This week, however, she is working at night."
+   },
+   {
+    "q": "When does Hoa usually leave home?",
+    "o": [
+     "At half past five",
+     "At five",
+     "At seven"
+    ],
+    "e": "She leaves home at half past five."
+   },
+   {
+    "q": "Who does most of the housework this week?",
+    "o": [
+     "Her husband",
+     "Her children",
+     "Hoa"
+    ],
+    "e": "Her husband does most of the housework this week."
+   }
+  ]
+ },
+ "writing": {
+  "task": "Viết 3–5 câu về một ngày của bạn. Dùng ít nhất 2 cụm từ trong bài, 1 câu hiện tại đơn và 1 câu hiện tại tiếp diễn.",
+  "sample": "I usually get up at six and have breakfast with my family. I take the bus to work. This month I am learning English in the evening, so I go to bed late."
+ },
+ "review": [
+  [
+   "My father usually ___ (take) the bus to work.",
+   "takes"
+  ],
+  [
+   "Listen! Someone ___ (cook) in the kitchen.",
+   "is cooking"
+  ],
+  [
+   "Thức dậy: get ___",
+   "up"
+  ],
+  [
+   "I ___ home at seven every morning. (ra khỏi)",
+   "leave"
+  ],
+  [
+   "She ___ (not work) today.",
+   "isn't working|is not working"
+  ],
+  [
+   "We do the ___ together. (việc nhà)",
+   "housework"
+  ]
+ ]
+}
