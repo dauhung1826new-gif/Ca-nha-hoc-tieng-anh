@@ -1722,5 +1722,21 @@ const posName0=posName;posName=p=>p.k=="s4"?"Sinh hoạt hằng ngày · "+S4STE
 const resume0=resume;resume=()=>{const p=who.pos;if(p&&p.k=="s4"){ROAD=null;GO.s4(p.a)}else resume0()};
 const main3=main_;main_=()=>{playing++;main3();if(who.m!="kid")app.querySelector(".pad").before(btn(app,"🎧 Bài thử 4 kỹ năng: Sinh hoạt hằng ngày",four,"main"))};
 
+// ===== Kho collocations (học liệu trong content/collocations-b1.json) =====
+let COL=null;
+const inNb=w=>(who.nb||[]).some(x=>x.w.toLowerCase()==w.toLowerCase());
+async function colLoad(){if(COL)return true;try{const r=await fetch("content/collocations-b1.json");if(!r.ok)throw 0;COL=(await r.json()).topics;return true}catch(e){return false}}
+async function cols(){ROAD=null;QZ=null;if(!await colLoad()){title("Kho collocations");para("Chưa tải được. Hãy mở lại khi có mạng.");btn(app,"← Quay lại",menu);return}
+title("Kho collocations B1");btn(app,"← Quay lại",menu);para("Mỗi ngày 5–8 cụm là đủ. Lưu vào sổ từ để web nhắc ôn.");
+COL.forEach((t,k)=>btn(app,t.t+" · đã lưu "+t.items.filter(x=>inNb(x[0])).length+"/"+t.items.length,()=>colTopic(k)));nav()}
+function colTopic(k){if(!COL)return cols();ROAD=null;QZ=null;const t=COL[k];title(t.t);btn(app,"← Các chủ đề",cols);
+const fresh=t.items.filter(x=>!inNb(x[0])).slice(0,5);
+if(fresh.length)btn(app,"⭐ Lưu "+fresh.length+" cụm mới vào sổ từ",()=>{fresh.forEach(([w,m,e])=>addWord(w,m,e));colTopic(k)},"main");else para("✅ Đã lưu cả chủ đề vào sổ từ.");
+btn(app,"✏️ Luyện điền 10 cụm",()=>colQuiz(k),"main");
+t.items.forEach(([w,m,e])=>{const d=document.createElement("div");d.className="note";d.style.marginTop=".6rem";const h=document.createElement("strong");h.textContent=(inNb(w)?"⭐ ":"")+w;const a=document.createElement("div");a.textContent=m;const b=document.createElement("div");b.textContent=e;b.style.fontStyle="italic";d.append(h,a,b);btn(d,"🔊 Nghe",()=>say(w+". "+e,.85));app.append(d)});nav()}
+function colQuiz(k){const t=COL[k];one("Điền từ: "+t.t,mixed(t.items).slice(0,10).map(([w,m,e,alts,rest])=>({l:"Collocations: "+t.t,go:["col",k],q:"___ "+rest+" ("+m+")",show:alts.join(" / "),e,test:v=>grade(alts,v)})),(ok,n)=>{mark();save();title("Điểm: "+ok+"/"+n);btn(app,"Luyện tiếp",()=>colQuiz(k),"main");btn(app,"Về chủ đề",()=>colTopic(k))},()=>colTopic(k))}
+GO.col=async k=>{if(await colLoad())colTopic(k);else cols()};
+const main4=main_;main_=()=>{main4();if(who.m!="kid")app.querySelector(".pad").before(btn(app,"🔗 Kho collocations B1 (200 cụm)",cols,"main"))};
+
 home();
 </script></body></html>
